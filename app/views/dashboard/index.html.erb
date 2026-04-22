@@ -1,0 +1,35 @@
+<% content_for :title, "Dashboard — Certify" %>
+
+<div class="dashboard-page">
+  <header class="app-header">
+    <div class="app-container app-header__inner">
+      <h1 class="app-header__title">Certify</h1>
+      <%= button_to "Sign out", session_path, method: :delete, class: "btn btn--secondary", form: { class: "app-header__signout-form" } %>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="app-container">
+      <% if flash[:alert].present? %>
+        <%= tag.div(flash[:alert], class: "flash flash--alert") %>
+      <% end %>
+      <% if flash[:notice].present? %>
+        <%= tag.div(flash[:notice], class: "flash flash--notice") %>
+      <% end %>
+
+      <section class="chart-card">
+        <%= tag.div(
+          class: "chart-card__canvas-wrap",
+          data: {
+            controller: "chart",
+            chart_type_value: "doughnut",
+            chart_segments_value: @inventory_chart,
+            chart_colors_value: %w[#6B7280 #DC3912 #FF9900 #109618]
+          }
+        ) do %>
+          <canvas data-chart-target="canvas"></canvas>
+        <% end %>
+      </section>
+    </div>
+  </main>
+</div>

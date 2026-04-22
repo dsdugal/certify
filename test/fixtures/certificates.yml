@@ -1,0 +1,28 @@
+one:
+  user: one
+  hostname: active.example.com
+  issuer: Example CA
+  not_before: 2025-06-01 12:00:00
+  not_after: 2030-06-01 12:00:00
+
+two:
+  user: one
+  hostname: expired.example.com
+  issuer: Example CA
+  not_before: 2020-01-01 12:00:00
+  not_after: 2021-01-01 12:00:00
+
+revoked_future:
+  user: one
+  hostname: revoked-still-valid.example.com
+  issuer: Example CA
+  not_before: 2025-01-01 12:00:00
+  not_after: 2030-01-01 12:00:00
+  revoked_at: 2026-03-01 12:00:00
+
+owned_by_two:
+  user: two
+  hostname: two-only.example.com
+  issuer: Example CA
+  not_before: 2025-06-01 12:00:00
+  not_after: 2030-06-01 12:00:00

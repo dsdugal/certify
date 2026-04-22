@@ -1,0 +1,22 @@
+<header class="app-header">
+  <div class="app-container app-header__inner">
+    <h1 class="app-header__title">Certify</h1>
+  </div>
+</header>
+
+<main class="app-main auth-page">
+  <div class="app-container">
+    <%= tag.div(flash[:alert], class: "flash flash--alert") if flash[:alert] %>
+    <%= tag.div(flash[:notice], class: "flash flash--notice") if flash[:notice] %>
+
+    <%= form_with url: session_path do |form| %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %>
+      <%= form.submit "Sign in" %>
+    <% end %>
+
+    <p class="muted auth-page__footer">
+      <%= link_to "Forgot password?", new_password_path %>
+    </p>
+  </div>
+</main>
